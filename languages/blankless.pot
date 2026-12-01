@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T20:55:50+00:00\n"
+"POT-Creation-Date: 2026-12-01T20:59:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: blankless\n"
@@ -37,7 +37,7 @@ msgstr ""
 #: blankless.php:57
 #: blankless.php:58
 #: blankless.php:241
-#: includes/abilities.php:59
+#: includes/abilities.php:63
 msgid "Blankless"
 msgstr ""
 
@@ -199,74 +199,74 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/abilities.php:60
+#: includes/abilities.php:64
 msgid "Default block patterns that new posts of each post type start from."
 msgstr ""
 
-#: includes/abilities.php:82
+#: includes/abilities.php:90
 msgid "Post type key, e.g. post or page."
 msgstr ""
 
-#: includes/abilities.php:86
+#: includes/abilities.php:94
 msgid "Post type name as shown in the admin."
 msgstr ""
 
-#: includes/abilities.php:90
+#: includes/abilities.php:98
 msgid "Configured pattern slug or registered pattern name. Empty when no default is set."
 msgstr ""
 
-#: includes/abilities.php:95
+#: includes/abilities.php:103
 msgid "not-set: no default. saved: a Saved Pattern from the Site Editor. code: a pattern registered by a theme or plugin. not-found: the slug matches no pattern, so new posts start empty."
 msgstr ""
 
-#: includes/abilities.php:99
+#: includes/abilities.php:107
 msgid "ID of the linked Saved Pattern (wp_block post), or 0."
 msgstr ""
 
-#: includes/abilities.php:103
+#: includes/abilities.php:111
 msgid "Title of the matched pattern, or an empty string."
 msgstr ""
 
-#: includes/abilities.php:107
+#: includes/abilities.php:115
 msgid "ID of a published Saved Pattern that has this slug but is not linked yet, or 0. Setting the same slug again links it."
 msgstr ""
 
-#: includes/abilities.php:112
+#: includes/abilities.php:120
 msgid "Whether the post type also declares a block template in code. With a locked template the editor may report that the content does not match it."
 msgstr ""
 
-#: includes/abilities.php:120
+#: includes/abilities.php:128
 msgid "Get default patterns"
 msgstr ""
 
-#: includes/abilities.php:121
+#: includes/abilities.php:129
 msgid "Lists every public post type with the block pattern its new posts start from, and whether that pattern was found."
 msgstr ""
 
-#: includes/abilities.php:140
+#: includes/abilities.php:148
 msgid "List available patterns"
 msgstr ""
 
-#: includes/abilities.php:141
+#: includes/abilities.php:149
 msgid "Lists patterns suited to starting a new post: Saved Patterns from the Site Editor and patterns registered in code. Patterns hidden from the inserter or made for one specific block are left out, though blankless/set-default accepts any registered pattern name. A Saved Pattern takes priority over a registered pattern with the same slug."
 msgstr ""
 
-#: includes/abilities.php:150
+#: includes/abilities.php:158
 msgid "Value to pass as the slug to blankless/set-default."
 msgstr ""
 
-#: includes/abilities.php:173
+#: includes/abilities.php:181
 msgid "Set a default pattern"
 msgstr ""
 
-#: includes/abilities.php:174
+#: includes/abilities.php:182
 msgid "Sets the block pattern that new posts of a post type start from, replacing any current default. Pass an empty slug to remove the default. Existing posts are not changed."
 msgstr ""
 
-#: includes/abilities.php:181
+#: includes/abilities.php:189
 msgid "Post type key, as returned by blankless/get-defaults."
 msgstr ""
 
-#: includes/abilities.php:186
+#: includes/abilities.php:194
 msgid "Pattern slug or registered name, as returned by blankless/list-patterns. An empty string removes the default."
 msgstr ""
