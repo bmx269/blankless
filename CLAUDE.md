@@ -8,6 +8,9 @@ Approved on WordPress.org (September 2026): https://wordpress.org/plugins/blankl
 ## Repository Structure
 ```
 ├── blankless.php   # Main plugin file (settings UI + default_content filter)
+├── includes/abilities.php    # Abilities API (6.9+): get-defaults, list-patterns, set-default; required_capabilities on 7.2+
+├── includes/cli.php          # `wp blankless` list|patterns|set|clear (loaded only under WP-CLI)
+├── tests/run.php             # Integration tests: `wp eval-file tests/run.php` in a disposable site (excluded from the package)
 ├── uninstall.php             # Removes plugin option on delete
 ├── readme.txt                # WordPress.org plugin readme
 ├── README.md                 # GitHub-facing documentation
@@ -20,6 +23,7 @@ Approved on WordPress.org (September 2026): https://wordpress.org/plugins/blankl
 ├── .wordpress-org-src/       # HTML sources + render script for the drawn banners and screenshot 1
 └── .github/workflows/
     ├── plugin-check.yml      # CI: build, then Plugin Check the package, on push/PR to main
+    ├── tests.yml             # CI: tests/run.php on WP 6.5, 6.9, latest, nightly (SQLite), plus a WP-CLI smoke test
     ├── deploy.yml            # CD: GitHub release published -> version check -> SVN trunk + tag, zip attached to release
     └── wporg-assets.yml      # readme.txt / .wordpress-org changes -> SVN; idle until repo variable WPORG_SVN_READY=true
 ```
@@ -40,6 +44,10 @@ Release tooling mirrors `enable-navigation-icons` (already published on WP.org u
 - `default_content` filter resolves the saved slug to block markup at new-post time, only when the incoming content is empty.
 - Resolution order: (1) the linked `wp_block` by ID, read live so edits and renames apply, (2) full registered pattern name, (3) registered pattern slug suffix. Never look up `wp_block` by slug at post-creation time: any Author can publish one, which would let them replace an administrator's default.
 - Settings page lists every public post type (minus `attachment` and `wp_block`) with a live status badge per row.
+- `describe_default()` is the one source of a post type's status; the settings screen, abilities and WP-CLI all use it. `set_default()` is the one write path outside the form; it goes through `sanitize_settings()`.
+- Abilities must keep working on 6.9: pass `required_capabilities` only when `WP_Ability::get_required_capabilities()` exists, otherwise a `permission_callback`. Never mark a writing ability `destructive` (core then requires REST DELETE).
+- The settings screen uses a `<select>` per post type (`render_pattern_select()`), not a text field: users should see the options, not guess slugs. A saved value missing from the list is kept as a selected "Current setting" option so saving never changes it silently.
+- The dropdown and list-patterns skip `inserter: false` and block-specific patterns; resolution does not, so any registered name still works via WP-CLI and abilities.
 
 ## Versioning & Releases
 - Version must be synced in: `blankless.php` (plugin header), `readme.txt` (`Stable tag`), and `LICENSE` (year).

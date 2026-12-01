@@ -74,7 +74,7 @@
 }
 
 .blankless-table .column-type {
-	width: 28%;
+	width: 18%;
 }
 
 .blankless-table .column-status {
@@ -85,7 +85,8 @@
 	vertical-align: middle;
 }
 
-.blankless-table input[type="text"] {
+.blankless-table select {
+	max-width: 100%;
 	width: 100%;
 }
 
@@ -136,4 +137,13 @@
 .blankless-edit {
 	margin-left: 6px;
 	font-size: 13px;
+}
+
+/* Extra line under a status badge: a pending Saved Pattern or a post type template. */
+.blankless-note {
+	display: block;
+	margin-top: 4px;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.4;
 }

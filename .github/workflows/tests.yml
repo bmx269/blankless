@@ -1,0 +1,65 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: WordPress ${{ matrix.wp }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 6.5: minimum supported. 6.9: Abilities API with permission_callback.
+        # latest and nightly: required_capabilities (7.2+) and core/settings-get.
+        wp: ['6.5', '6.9', 'latest', 'nightly']
+    env:
+      WP_PATH: ${{ github.workspace }}/../wordpress
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Check PHP
+        run: |
+          php -v
+          php -m | grep -qi pdo_sqlite
+
+      - name: Install WP-CLI
+        run: |
+          curl -sSfL -o wp-cli.phar https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
+          sudo install -m 0755 wp-cli.phar /usr/local/bin/wp
+          wp --info
+
+      - name: Install WordPress on SQLite
+        run: |
+          wp core download --version=${{ matrix.wp }} --path="$WP_PATH"
+          cd "$WP_PATH"
+          curl -sSfL -o sqlite.zip https://downloads.wordpress.org/plugin/sqlite-database-integration.zip
+          unzip -q sqlite.zip -d wp-content/plugins
+          sed -e "s#{SQLITE_IMPLEMENTATION_FOLDER_PATH}#$WP_PATH/wp-content/plugins/sqlite-database-integration#" \
+              -e "s#{SQLITE_PLUGIN}#sqlite-database-integration/load.php#" \
+              wp-content/plugins/sqlite-database-integration/db.copy > wp-content/db.php
+          wp config create --dbname=wp --dbuser=wp --dbpass=wp --skip-check
+          wp config set WP_DEBUG true --raw
+          wp core install --url=http://localhost --title=Test --admin_user=admin --admin_email=admin@example.com --admin_password=password --skip-email
+          ln -s "$GITHUB_WORKSPACE" wp-content/plugins/blankless
+          wp plugin activate blankless
+
+      - name: Run integration tests
+        working-directory: ${{ env.WP_PATH }}
+        run: wp eval-file "$GITHUB_WORKSPACE/tests/run.php"
+
+      - name: WP-CLI command smoke test
+        working-directory: ${{ env.WP_PATH }}
+        run: |
+          wp blankless set page staff-profile
+          wp blankless list
+          wp blankless patterns --format=json > /dev/null
+          wp blankless clear page
+          ! wp blankless set attachment anything

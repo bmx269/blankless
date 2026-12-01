@@ -8,6 +8,7 @@
 /.wordpress-org
 /.wordpress-org-src
 /build
+/tests
 /node_modules
 /vendor
 
