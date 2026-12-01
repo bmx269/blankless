@@ -53,6 +53,10 @@ function can_manage_defaults(): bool {
  * Register the Blankless ability category.
  */
 function register_ability_category(): void {
+	if ( ! function_exists( 'wp_register_ability_category' ) ) {
+		return;
+	}
+
 	wp_register_ability_category(
 		ABILITY_CATEGORY,
 		array(
@@ -66,6 +70,10 @@ function register_ability_category(): void {
  * Register the Blankless abilities.
  */
 function register_abilities(): void {
+	if ( ! function_exists( 'wp_register_ability' ) ) {
+		return;
+	}
+
 	$permission = ability_permission_args();
 
 	// `public` (7.1+) marks the abilities for REST, MCP and AI clients; `show_in_rest` covers 6.9 and 7.0.
